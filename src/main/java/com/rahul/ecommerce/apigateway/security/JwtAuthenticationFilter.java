@@ -22,7 +22,7 @@ public class JwtAuthenticationFilter implements GlobalFilter, Ordered {
                  .getURI().getPath();
 
     	// Allow login endpoint without JWT
-         if (path.contains("/api/auth/login")) {
+         if (path.contains("/api/auth/login") || path.contains("/api/users")) {
              return chain.filter(exchange);
          }
     	
